@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year 2026 | Nikheel Khadakabhavi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Raleway:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* --- PREMIUM DARK THEME --- */
+        :root {
+            --gold: #D4AF37;
+            --gold-glow: rgba(212, 175, 55, 0.5);
+            --black: #0a0a0a;
+            --card-bg: rgba(20, 20, 20, 0.9);
+            --text-silver: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--black);
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 100%);
+            height: 100vh;
+            font-family: 'Raleway', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-silver);
+            position: relative;
+        }
+
+        /* --- BACKGROUND PHOTO EFFECT --- */
+        .bg-photos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .bg-photo-item {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            opacity: 0.1;
+            object-fit: cover;
+            animation: floatBgPhoto 20s ease-in-out infinite;
+            filter: blur(2px) grayscale(0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        @keyframes floatBgPhoto {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* --- GOLDEN EMOJI ANIMATIONS --- */
+        .emoji-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .float-item {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.5rem;
+            animation: riseUp linear infinite;
+            opacity: 0;
+            text-shadow: 0 0 10px var(--gold);
+        }
+        
+        @keyframes riseUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+
+        /* --- MAIN CARD --- */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            min-height: 550px; /* Fixed height to prevent jumping */
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(212, 175, 55, 0.05);
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Decorative Corners */
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+        }
+        .tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+        .bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+        .br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        /* --- SLIDES --- */
+        .slide {
+            display: none;
+            width: 100%;
+            animation: fadeIn 1s ease forwards;
+        }
+        .slide.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Buttons */
+        .gold-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 30px;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+        .gold-btn:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 20px var(--gold-glow);
+        }
+
+        /* --- PHOTO GALLERY STYLES --- */
+        .gallery-box {
+            width: 100%;
+            height: 250px;
+            border: 2px solid var(--gold);
+            padding: 5px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0; left: 0;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        .gallery-img.show { opacity: 1; }
+
+        /* Signature */
+        .signature-area {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        .sig-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--gold);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="emoji-bg"></div>
+
+    <div class="bg-photos" id="bgPhotos"></div>
+
+    <div class="card-container">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+
+        <div class="slide active" id="slide-1">
+            <h2>Welcome Family</h2>
+            <h1>2026</h1>
+            <p>A special New Year greeting specifically for you.</p>
+            <button class="gold-btn" onclick="nextSlide(2)">Open Card</button>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <h2>Our Memories</h2>
+            
+            <div class="gallery-box">
+                <img src="mummy.jpg" class="gallery-img show">
+                <img src="jyotikka.jpg" class="gallery-img">
+                <img src="Ashu.jpg" class="gallery-img">
+                <img src="Sony.jpg" class="gallery-img">
+                <img src="bhagya.jpg" class="gallery-img">
+                <img src="Ashu.jpg" class="gallery-img">
+                <img src="nikki.jpeg" class="gallery-img">
+            </div>
+
+            <p style="font-size: 0.9rem; color: #aaa;">Cherishing our past, celebrating our future.</p>
+            <button class="gold-btn" onclick="nextSlide(3)">Read Message</button>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <h2>Happy New Year</h2>
+            <div id="type-text" style="min-height: 100px; font-style: italic; color: #fff;"></div>
+            <button class="gold-btn" onclick="nextSlide(4)">With Love</button>
+        </div>
+
+        <div class="slide" id="slide-4">
+            <h1>Cheers!</h1>
+            <p>May this year bring health, wealth, and endless happiness to our home.</p>
+            
+            <div class="signature-area">
+                <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px;">Sent by</p>
+                <div class="sig-name">Nikheel Khadakabhavi</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- 1. BACKGROUND PHOTOS --- */
+        const bgPhotos = ['mummy.jpg', 'jyotikka.jpg', 'Ashu.jpg', 'Sony.jpg', 'bhagya.jpg', 'nikki.jpeg'];
+        const bgContainer = document.getElementById('bgPhotos');
+        
+        function createBgPhoto() {
+            const positions = [
+                { top: '5%', left: '5%' },
+                { top: '10%', right: '8%' },
+                { bottom: '15%', left: '10%' },
+                { bottom: '10%', right: '5%' },
+                { top: '50%', left: '2%' },
+                { top: '45%', right: '3%' }
+            ];
+            
+            bgPhotos.forEach((photo, idx) => {
+                const img = document.createElement('img');
+                img.src = photo;
+                img.classList.add('bg-photo-item');
+                Object.assign(img.style, positions[idx]);
+                img.style.animationDelay = (idx * 2) + 's';
+                bgContainer.appendChild(img);
+            });
+        }
+        createBgPhoto();
+
+        /* --- 2. EMOJI BACKGROUND GENERATOR --- */
+        const emojiContainer = document.querySelector('.emoji-bg');
+        const emojis = ['✨', '🥂', '🎆', '🎇', '💫', '🌟'];
+        
+        function createEmoji() {
+            const el = document.createElement('div');
+            el.classList.add('float-item');
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 5 + 5) + 's'; // 5 to 10s
+            el.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            emojiContainer.appendChild(el);
+
+            // Remove after animation finishes to prevent memory leak
+            setTimeout(() => {
+                el.remove();
+            }, 10000);
+        }
+        setInterval(createEmoji, 500); // New emoji every 500ms
+
+
+        /* --- 3. SLIDE NAVIGATION --- */
+        let currentSlide = 1;
+        function nextSlide(num) {
+            document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+            currentSlide = num;
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+
+            if(num === 2) startGallery();
+            if(num === 3) startTyping();
+        }
+
+
+        /* --- 4. GALLERY SLIDESHOW --- */
+        function startGallery() {
+            const images = document.querySelectorAll('.gallery-img');
+            let idx = 0;
+            // Cycle images every 2.5 seconds
+            setInterval(() => {
+                images[idx].classList.remove('show');
+                idx = (idx + 1) % images.length;
+                images[idx].classList.add('show');
+            }, 2500);
+        }
+
+
+        /* --- 5. TYPEWRITER EFFECT --- */
+        const text = "To my dearest family, thank you for being my strength. I wish you all a year full of joy, success, and prosperity. Let's make 2026 our best year yet.";
+        let charI = 0;
+        let typed = false;
+
+        function startTyping() {
+            if(typed) return;
+            typed = true;
+            const box = document.getElementById('type-text');
+            const interval = setInterval(() => {
+                box.innerHTML += text.charAt(charI);
+                charI++;
+                if(charI >= text.length) clearInterval(interval);
+            }, 40);
+        }
+
+    </script>
+</body>
+</html>
